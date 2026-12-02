@@ -45,11 +45,6 @@
       "topic": "MV2 to MV3 Migration",
       "file": "references/concepts-mv2-to-mv3-migration.md",
       "summary": "Open when migrating Manifest V2 extension behavior to Manifest V3.",
-      "keywords": ["migration", "manifest_version", "service_worker", "scripting", "declarativeNetRequest", "MV2"]},
-    {
-      "topic": "Reference Language Selection",
-      "file": "references/languages.md",
-      "summary": "Open when you need a language version of this skill's references other than English.",
-      "keywords": ["reference language", "translated references", "language selection"]}
+      "keywords": ["migration", "manifest_version", "service_worker", "scripting", "declarativeNetRequest", "MV2"]}
   ]
 }

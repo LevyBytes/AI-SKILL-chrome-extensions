@@ -20,11 +20,6 @@
       "topic": "Permissions List",
       "file": "references/permissions-list.md",
       "summary": "Open when checking the exact spelling and purpose of a named permission string.",
-      "keywords": ["permissions", "permission strings", "optional_permissions", "host_permissions", "all_urls"]},
-    {
-      "topic": "Reference Language Selection",
-      "file": "references/languages.md",
-      "summary": "Open when you need a language version of this skill's references other than English.",
-      "keywords": ["reference language", "translated references", "language selection"]}
+      "keywords": ["permissions", "permission strings", "optional_permissions", "host_permissions", "all_urls"]}
   ]
 }

@@ -24,4 +24,4 @@ Open when implementing Manifest V3 components, API calls or extension UI.
 | Tab management | Reading tab metadata or grouping windows with appropriate grants | [Document](tab-management/overview.md) |
 | User scripts | Handling user-supplied scripts under explicit browser opt-in | [Document](user-scripts/index.md) |
 
-[Searchable topics](topics.json) · [Reference Language Selection](../languages.md)
+[Searchable topics](topics.json)

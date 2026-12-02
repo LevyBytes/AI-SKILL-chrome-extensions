@@ -936,15 +936,15 @@ test("validator rejects recomputed malformed records, payloads, snapshots and st
   }
 });
 
-test("CLI help, version and missing-output usage exits are stable", () => {
+test("CLI help, the removed version flag and missing-output usage exits are stable", () => {
   const help = spawnSync(process.execPath, [bridgeScript, "--help"], { encoding: "utf8" });
   assert.equal(help.status, 0);
   assert.match(help.stdout, /--output-root/);
   assert.equal(help.stderr, "");
 
   const version = spawnSync(process.execPath, [bridgeScript, "--version"], { encoding: "utf8" });
-  assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), "0.3.1");
+  assert.equal(version.status, 2);
+  assert.match(version.stderr, /Unknown option '--version'/);
 
   const missing = spawnSync(process.execPath, [bridgeScript], { encoding: "utf8" });
   assert.equal(missing.status, 2);

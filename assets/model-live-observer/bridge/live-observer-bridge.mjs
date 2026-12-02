@@ -21,7 +21,6 @@ import { parseArgs } from "node:util";
 
 const require = createRequire(import.meta.url);
 const policy = require("../extension/observer-policy.js");
-const VERSION = "0.3.1";
 const DEFAULT_PORT = policy.CONFIG.bridgePort;
 const MAX_EVENTS = 500;
 const MAX_SESSION_BYTES = 256 * 1024 * 1024;
@@ -388,7 +387,7 @@ function parsePort(rawValue) {
 }
 
 function helpText() {
-  return `Live Research Observer Bridge v${VERSION}
+  return `Live Research Observer Bridge
 
 USAGE
   node bridge/live-observer-bridge.mjs --output-root <directory> [--port <port>] [--json]
@@ -402,7 +401,6 @@ FLAGS
       --port <port>              loopback port, default ${DEFAULT_PORT}
       --json                     emit one JSON object per line
   -h, --help                     show help
-      --version                  show version
 
 EXIT CODES
   0  clean bridge shutdown
@@ -451,7 +449,6 @@ export async function createObserverBridge(options) {
   const state = {
     schemaVersion: policy.PROTOCOL_VERSION,
     contractVersion: policy.CONTRACT_VERSION,
-    bridgeVersion: VERSION,
     bridgeSessionId: randomUUID(),
     extensionSessionId: null,
     status: "waiting-for-extension",
@@ -845,8 +842,7 @@ function parseCli(argv) {
         "output-root": { type: "string" },
         port: { type: "string", default: String(DEFAULT_PORT) },
         json: { type: "boolean", default: false },
-        help: { type: "boolean", short: "h", default: false },
-        version: { type: "boolean", default: false }
+        help: { type: "boolean", short: "h", default: false }
       }
     });
   } catch (error) {
@@ -865,10 +861,6 @@ export async function main(argv = process.argv.slice(2)) {
   }
   if (values.help) {
     process.stdout.write(helpText());
-    return 0;
-  }
-  if (values.version) {
-    process.stdout.write(`${VERSION}\n`);
     return 0;
   }
   if (!values["output-root"]) {

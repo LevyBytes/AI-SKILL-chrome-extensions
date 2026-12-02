@@ -50,10 +50,6 @@ Open the [reference index](references/INDEX.md) or [topic catalogs](references/t
 
 Open when implementing a web UI in an extension popup, panel, options page or content script. [Web surfaces](references/web-surfaces.md).
 
-# Language Translations
-
-[Reference Language Selection](references/languages.md)
-
 # Context For Open Source
 
 Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://developer.chrome.com/docs/extensions) when dealing with defects or issues that may come up from interpreting this skill's references.

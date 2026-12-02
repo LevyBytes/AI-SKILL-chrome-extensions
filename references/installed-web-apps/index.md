@@ -10,4 +10,4 @@ Open when building offline behavior, installation, updates or OS integration.
 | Os content sharing | Receiving or sending user-selected files through a share sheet | [Authored guide](os-content-sharing.md) |
 | Os launch and file handling | Handling a document opened by the operating system | [Authored guide](os-launch-and-file-handling.md) |
 
-[Searchable topics](topics.json) · [Reference Language Selection](../languages.md)
+[Searchable topics](topics.json)

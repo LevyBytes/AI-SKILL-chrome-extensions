@@ -38,4 +38,3 @@ Choose the Manifest V3 API, concept, manifest key, or implementation task.
 | Integrate & Distribute | Open when integrating OAuth or analytics, packaging or self-hosting an extension, or loading it unpacked. | [Integrate & Distribute](howto-integrate-distribute.md) |
 | Test & Debug | Open when testing or debugging service workers, popups, or content scripts with browser tools and test frameworks. | [Test & Debug](howto-test-debug.md) |
 | Web surfaces | Open when implementing a web UI in an extension popup, panel, options page or content script. | [Web surfaces](web-surfaces.md) |
-| Reference Language Selection | Open when you need a language version of this skill's references other than English. | [Reference Language Selection](languages.md) |

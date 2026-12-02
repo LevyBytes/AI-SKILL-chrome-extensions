@@ -9,7 +9,6 @@ import { parseArgs } from "node:util";
 
 const require = createRequire(import.meta.url);
 const policy = require("../extension/observer-policy.js");
-const VERSION = "0.3.1";
 const EVENT_TYPES = new Set([
   "network.graphql.failure",
   "network.graphql.request",
@@ -40,7 +39,6 @@ const SNAPSHOT_SUMMARY_KEYS = [
 const STATE_KEYS = [
   "bridgeComplete",
   "bridgeSessionId",
-  "bridgeVersion",
   "captureComplete",
   "contractVersion",
   "eventCount",
@@ -517,7 +515,6 @@ export function validateSession(sessionDirectory) {
     }
     if (state.schemaVersion !== policy.PROTOCOL_VERSION ||
         state.contractVersion !== policy.CONTRACT_VERSION ||
-        state.bridgeVersion !== VERSION ||
         !validUuid(state.bridgeSessionId) ||
         !validIsoTimestamp(state.startedAt) ||
         (state.stoppedAt !== null && !validIsoTimestamp(state.stoppedAt)) ||
@@ -532,7 +529,6 @@ export function validateSession(sessionDirectory) {
     const comparisons = {
       schemaVersion: policy.PROTOCOL_VERSION,
       contractVersion: policy.CONTRACT_VERSION,
-      bridgeVersion: VERSION,
       extensionSessionId: sessionId,
       expectedSequence: records.length,
       lastSequence: records.length - 1,
@@ -573,7 +569,7 @@ export function validateSession(sessionDirectory) {
 
   return {
     schemaVersion: 1,
-    validator: `Live Research Observer Validator ${VERSION}`,
+    validator: "Live Research Observer Validator",
     status: errors.length === 0 ? "passed" : "failed",
     errors,
     warnings,
@@ -597,7 +593,7 @@ export function validateSession(sessionDirectory) {
 }
 
 function helpText() {
-  return `Live Research Observer Session Validator v${VERSION}
+  return `Live Research Observer Session Validator
 
 USAGE
   node bridge/validate-live-session.mjs --session <directory> [--json]
@@ -606,7 +602,6 @@ FLAGS
       --session <directory>  completed bridge session directory
       --json                 emit the report as JSON
   -h, --help                 show help
-      --version              show version
 
 EXIT CODES
   0  valid, complete, transport-ready session
@@ -625,8 +620,7 @@ export async function main(argv = process.argv.slice(2)) {
       options: {
         session: { type: "string" },
         json: { type: "boolean", default: false },
-        help: { type: "boolean", short: "h", default: false },
-        version: { type: "boolean", default: false }
+        help: { type: "boolean", short: "h", default: false }
       }
     }).values;
   } catch (error) {
@@ -635,10 +629,6 @@ export async function main(argv = process.argv.slice(2)) {
   }
   if (values.help) {
     process.stdout.write(helpText());
-    return 0;
-  }
-  if (values.version) {
-    process.stdout.write(`${VERSION}\n`);
     return 0;
   }
   if (!values.session) {

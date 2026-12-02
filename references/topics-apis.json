@@ -75,11 +75,6 @@
       "topic": "Internationalization (i18n)",
       "file": "references/api-i18n.md",
       "summary": "Open when localizing extension messages with chrome.i18n, default_locale, and _locales.",
-      "keywords": ["i18n", "getMessage", "default_locale", "_locales", "messages.json"]},
-    {
-      "topic": "Reference Language Selection",
-      "file": "references/languages.md",
-      "summary": "Open when you need a language version of this skill's references other than English.",
-      "keywords": ["reference language", "translated references", "language selection"]}
+      "keywords": ["i18n", "getMessage", "default_locale", "_locales", "messages.json"]}
   ]
 }
