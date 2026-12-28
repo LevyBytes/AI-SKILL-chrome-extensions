@@ -1,1 +1,16 @@
-Copyright 2026 LevyBytes - David Levy
+Chrome Extensions Agent Skill
+Copyright (c) 2026 David Levy (LevyBytes) and the Chrome Extensions Agent Skill contributors
+
+Chrome Extensions Agent Skill is licensed under the MIT License (LICENSE-MIT) or the Apache License, Version 2.0
+(LICENSE-APACHE), at your option. Third-party material keeps its own license, listed below.
+
+The web platform guides in the folders under references/ are copied from GoogleChrome Modern Web Guidance
+(https://github.com/GoogleChrome/modern-web-guidance-src) by the GoogleChrome Modern Web Guidance
+contributors, licensed under the Creative Commons Attribution 4.0 International license
+(https://creativecommons.org/licenses/by/4.0/). That project derives portions of its documentation from
+MDN Web Docs by Mozilla Contributors and from W3C, WHATWG and IETF specifications. The guides are split into
+shorter pages and reorganized, and each page links its original document and license.
+
+The search scripts (scripts/bm25.ts, guides.ts, quantize.ts, retrieve.ts, search.ts and static-embedder.ts) and the search data in
+assets/search/ come from the same project, whose code is licensed under the Apache License, Version 2.0
+(LICENSE-APACHE). They are adapted to this skill's folders.

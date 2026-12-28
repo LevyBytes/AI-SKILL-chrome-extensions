@@ -1,9 +1,9 @@
 ---
 name: chrome-extensions
 description: "Use when building, scaffolding or debugging Chrome, Chromium or Edge Manifest V3 extensions: service workers, content scripts, popups, options pages, side panels, omnibox, context menus, message passing, permissions and host_permissions, native messaging, unpacked loading, MV2-to-MV3 migration, manifest.json, chrome.* and browser.* APIs, or owner controlled live research observers that record bounded DOM and configured GraphQL development evidence from one approved webpage tab. Not for Firefox or Safari behavior, ordinary web page automation outside an extension, covert interception, or Chrome Web Store listing and review."
-license: Apache-2.0
+license: MIT OR Apache-2.0
 metadata:
-  last-updated: "2026-11-18"
+  last-updated: "2026-12-28"
 ---
 
 # Context Router

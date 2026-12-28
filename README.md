@@ -2,7 +2,7 @@
 
 ![Chrome Extensions agent skill: Manifest V3, Messaging + APIs, Permissions + Testing](.github/readme-banner.svg)
 
-Chrome Extensions Manifest V3 documentation and web platform guidance, structured as 1,396 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
+Chrome Extensions Manifest V3 documentation and web platform guidance, structured as 1,395 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
 ## Scope
 
@@ -14,10 +14,10 @@ This skill covers Manifest V3 extensions for Chrome, Chromium and Edge: `chrome.
 
 | Area | Pages | Covers |
 | --- | ---: | --- |
-| [Extension APIs](references/topics-apis.json) | 17 | Runtime events and alarms, tabs and windows, scripting and user scripts, storage, network rules, UI surfaces, DevTools and debugger, identity, media capture, downloads, system, enterprise and ChromeOS, i18n |
-| [Concepts](references/topics-concepts.json) | 9 | Architecture, the background service worker, content scripts, message passing, permissions and match patterns, storage and state, updates, security and privacy, MV2 to MV3 migration |
-| [Manifest keys and permissions](references/topics-manifest.json) | 5 | `manifest.json` core, capability and specialized keys, and the permission strings with their purpose |
-| [How-tos and testing](references/topics-guides.json) | 5 | Extension UI and DevTools panels, web platform APIs in extensions, OAuth, packaging and unpacked loading, testing and debugging, Puppeteer popup tests |
+| Extension APIs | 17 | [Runtime](references/api-runtime-lifecycle.md) and [its messaging events](references/runtime-messaging-events.md), [alarms, idle and power](references/alarms-idle-power.md), [offscreen documents](references/offscreen-document-lifecycle.md), [cloud messaging and shared types](references/api-runtime-misc.md), [tabs and windows](references/api-tabs-windows.md), [navigation and history](references/api-navigation-history.md), [scripting and user scripts](references/api-scripting-userscripts.md), [storage and settings](references/api-storage-settings.md), [network rules](references/api-network-filtering.md), [UI surfaces](references/api-ui-surfaces.md), [DevTools and debugger](references/api-devtools-debugger.md), [identity](references/api-identity-auth.md), [media capture and speech](references/api-media-capture.md), [downloads, management and permissions](references/api-downloads-management-permissions.md), [system and hardware](references/api-system-hardware.md), [enterprise and ChromeOS](references/api-enterprise-chromeos.md), [i18n](references/api-i18n.md) |
+| Concepts | 9 | [Architecture](references/concepts-architecture.md), [the background service worker](references/concepts-service-workers.md), [content scripts](references/concepts-content-scripts.md), [message passing](references/concepts-messaging.md), [permissions and match patterns](references/concepts-permissions.md), [storage and state](references/concepts-storage-state.md), [updates](references/concepts-lifecycle-updates.md), [security and privacy](references/concepts-security-privacy.md), [MV2 to MV3 migration](references/concepts-mv2-to-mv3-migration.md) |
+| Manifest keys and permissions | 5 | [Core](references/manifest-format-core-keys.md), [capability](references/manifest-capability-keys.md), [specialized](references/manifest-specialized-keys.md), and [isolation and shared module](references/manifest-isolation-shared-modules.md) keys of `manifest.json`, and [the permission strings](references/permissions-list.md) with their purpose |
+| How-tos and testing | 5 | [Extension UI and DevTools panels](references/howto-ui-and-devtools.md), [web platform APIs in extensions](references/howto-web-platform.md), [OAuth, packaging and unpacked loading](references/howto-integrate-distribute.md), [testing and debugging](references/howto-test-debug.md), [Puppeteer popup tests](references/puppeteer-popup-testing.md) |
 | [Implementation examples](references/extension-development/index.md) | 36 | Popups, side panels, omnibox, context menus, `declarativeNetRequest`, user scripts, OAuth, media capture, CSP sandbox, icons and the Prompt API in an extension |
 | [Web surfaces](references/web-surfaces.md) | 1 | Which web guidance applies to popups, side panels, options pages, DevTools panels, content scripts and offscreen documents |
 | [Live research observer](references/live-research-observer.md) | 1 | The observer's contract, configuration and evidence limits |
@@ -41,7 +41,7 @@ This skill covers Manifest V3 extensions for Chrome, Chromium and Edge: `chrome.
 | Tool | What it does |
 | --- | --- |
 | `node scripts/lookup.ts search "<query>"` | Searches, lists and retrieves the 1,357 pages under the folders above from the command line; `verify` checks the search index. Needs Node.js 22.18 or later. |
-| `scripts/create-live-research-observer.py` with `assets/model-live-observer/` | Generates a site-scoped observer extension and local bridge from a JSON policy; `--check` validates the policy. The observer is read-only and records bounded DOM evidence and configured GraphQL exchanges from one owner-approved tab. |
+| `scripts/create-live-research-observer.py` with `assets/model-live-observer/` | Generates a site-scoped observer extension and local bridge from a JSON policy; `--check` validates the policy. The observer is read-only and records bounded DOM evidence and configured GraphQL exchanges from one tab you approve. |
 
 ## Example Queries
 
@@ -341,6 +341,9 @@ Pull requests are accepted from approved contributors. Open an issue that descri
 
 ## Sources and License
 
-The extension pages are interpreted from the [official documentation](https://developer.chrome.com/docs/extensions). The web platform pages come from the [GoogleChrome Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance-src), and each links its original document and license. Report errors by opening an issue.
+The extension pages are interpreted from the [official documentation](https://developer.chrome.com/docs/extensions). The web platform pages are copied from the [GoogleChrome Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance-src) and reorganized, and each links its original document and license. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](LICENSE). This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.
+Chrome Extensions Agent Skill is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Chrome Extensions Agent Skill contributors. Required notices are in [NOTICE](NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.
