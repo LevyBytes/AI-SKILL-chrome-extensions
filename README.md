@@ -2,240 +2,13 @@
 
 ![Chrome Extensions agent skill: Manifest V3, Messaging + APIs, Permissions + Testing](.github/readme-banner.svg)
 
-Gives Claude Code, Codex and other coding agents a Manifest V3 reference for Chrome, Chromium and Edge extensions: `chrome.*` APIs, manifest keys, permissions, message passing and the service worker lifecycle. It also covers web platform guidance for popups, side panels and options pages, and includes a local search tool and a live research observer generator.
+Chrome Extensions Manifest V3 documentation and web platform guidance, structured as 1,396 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-## Install
+## Scope
 
-### Quick install
+This skill covers Manifest V3 extensions for Chrome, Chromium and Edge: `chrome.*` APIs, manifest keys, permissions, message passing and the service worker lifecycle. It also covers web platform guidance for popups, side panels and options pages, a local search tool and a live research observer generator.
 
-This needs [Node.js](https://nodejs.org/en/download) 22.20 or newer and [Git](https://git-scm.com/downloads), and uses the open source [skills CLI](https://github.com/vercel-labs/skills):
-
-```sh
-npx skills add LevyBytes/AI-SKILL-chrome-extensions
-```
-
-It asks which of your agents should get the skill, and whether to install it for the current project or your whole account. The CLI sends anonymous usage data to [skills.sh](https://www.skills.sh/), such as the repository, the skill and the agents you chose, and asks it for the skill's security audit results. Setting `DISABLE_TELEMETRY=1` turns off both.
-
-### One copy for every agent
-
-These commands make a skills folder, copy this skill into it, and link it into the folders Claude Code and Codex load skills from. Linking saves storage space: every agent and project uses the one copy in the skills folder instead of keeping a duplicate of its own, and an update to that copy reaches all of them. The example keeps the skills folder at `D:\dev\SKILLS` on Windows and `~/dev/SKILLS` on Linux, and names it with an environment variable, `DEVSKILLS`; any folder works. Copying the repository needs [Git](https://git-scm.com/downloads).
-
-<details>
-<summary>Windows directions - expand for commands</summary>
-
-These commands run in PowerShell.
-
-[`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py), from the skill-drafting skill, does every step in this section in one run. It needs Python 3.12 or newer and Git. It prints each step as it goes; without `--apply` it prints the plan and changes nothing.
-
-This downloads `install_skill.py` into the current folder:
-
-```powershell
-Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py" -OutFile install_skill.py
-```
-
-This installs the skill: it saves `DEVSKILLS` as `D:\dev\SKILLS` for your Windows account when it is not saved yet, makes the folders, copies the repository into `SKILLS\chrome-extensions` and links it into `~/.claude/skills` and `~/.agents/skills`. Open a new terminal afterwards so it has `DEVSKILLS`:
-
-```powershell
-python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root "D:\dev\SKILLS" --apply
-```
-
-To run each step yourself instead:
-
-This saves `DEVSKILLS` for your Windows account, so every terminal opened from now on has it:
-
-```powershell
-setx DEVSKILLS "D:\dev\SKILLS"
-```
-
-This sets `DEVSKILLS` in the current terminal too, since `setx` reaches only terminals opened afterwards:
-
-```powershell
-$env:DEVSKILLS = "D:\dev\SKILLS"
-```
-
-This makes the `dev` folder on drive D:, and changes nothing if it already exists:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "D:\dev"
-```
-
-This makes the `SKILLS` folder inside `dev`, at the path `DEVSKILLS` holds:
-
-```powershell
-New-Item -ItemType Directory -Force -Path $env:DEVSKILLS
-```
-
-This copies the skill's repository into a folder of the skill's own name, `chrome-extensions`, without the repository's `AI-SKILL-` prefix:
-
-```powershell
-git clone https://github.com/LevyBytes/AI-SKILL-chrome-extensions "$env:DEVSKILLS\chrome-extensions"
-```
-
-Linking takes four commands, which make the agents' skills folders and link the skill into them. [`link_skills.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/link_skills.py), from the skill-drafting skill, does all four in one run, and these two commands use it instead.
-
-This copies the skill-drafting skill, which holds the script, into `SKILLS` the same way:
-
-```powershell
-git clone https://github.com/LevyBytes/AI-skill-drafting "$env:DEVSKILLS\skill-drafting"
-```
-
-This links the skill into `~/.claude/skills` and `~/.agents/skills`, making either folder when it is missing. The script reads the skills folder from `DEVSKILLS`, needs Python 3.12 or newer, and links every skill in `SKILLS` when `--skill` is left out:
-
-```powershell
-python "$env:DEVSKILLS\skill-drafting\scripts\link_skills.py" --skill chrome-extensions --apply
-```
-
-Without the script, these four commands do the same by hand:
-
-This makes Claude Code's personal skills folder, `~/.claude/skills`, and changes nothing if it already exists:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
-```
-
-This links the skill into it as a directory junction, a Windows folder link that needs no administrator rights, so Claude Code loads the copy in `SKILLS`:
-
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\chrome-extensions" -Target "$env:DEVSKILLS\chrome-extensions"
-```
-
-This makes Codex's personal skills folder, `~/.agents/skills`, and changes nothing if it already exists:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
-```
-
-This links the skill into it the same way, so Codex loads the same copy:
-
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.agents\skills\chrome-extensions" -Target "$env:DEVSKILLS\chrome-extensions"
-```
-
-</details>
-
-<details>
-<summary>Linux directions - expand for commands</summary>
-
-These commands run in bash.
-
-[`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py), from the skill-drafting skill, does every step in this section in one run. It needs Python 3.12 or newer and Git. It prints each step as it goes; without `--apply` it prints the plan and changes nothing.
-
-This downloads `install_skill.py` into the current folder:
-
-```sh
-curl -fsSLO https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py
-```
-
-This installs the skill: it saves `DEVSKILLS` as `~/dev/SKILLS` in your shell's startup file when it is not saved yet, makes the folders, copies the repository into `SKILLS/chrome-extensions` and links it into `~/.claude/skills` and `~/.agents/skills`. Open a new terminal afterwards so it has `DEVSKILLS`:
-
-```sh
-python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root ~/dev/SKILLS --apply
-```
-
-To run each step yourself instead:
-
-This saves `DEVSKILLS` in `~/.bashrc`, so every terminal opened from now on has it:
-
-```sh
-echo 'export DEVSKILLS="$HOME/dev/SKILLS"' >> ~/.bashrc
-```
-
-This sets `DEVSKILLS` in the current terminal too, since bash reads `~/.bashrc` only when a terminal starts:
-
-```sh
-export DEVSKILLS="$HOME/dev/SKILLS"
-```
-
-This makes the `dev` folder in your home folder, and changes nothing if it already exists:
-
-```sh
-mkdir -p ~/dev
-```
-
-This makes the `SKILLS` folder inside `dev`, at the path `DEVSKILLS` holds:
-
-```sh
-mkdir -p "$DEVSKILLS"
-```
-
-This copies the skill's repository into a folder of the skill's own name, `chrome-extensions`, without the repository's `AI-SKILL-` prefix:
-
-```sh
-git clone https://github.com/LevyBytes/AI-SKILL-chrome-extensions "$DEVSKILLS/chrome-extensions"
-```
-
-Linking takes four commands, which make the agents' skills folders and link the skill into them. [`link_skills.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/link_skills.py), from the skill-drafting skill, does all four in one run, and these two commands use it instead.
-
-This copies the skill-drafting skill, which holds the script, into `SKILLS` the same way:
-
-```sh
-git clone https://github.com/LevyBytes/AI-skill-drafting "$DEVSKILLS/skill-drafting"
-```
-
-This links the skill into `~/.claude/skills` and `~/.agents/skills`, making either folder when it is missing. The script reads the skills folder from `DEVSKILLS`, needs Python 3.12 or newer, and links every skill in `SKILLS` when `--skill` is left out:
-
-```sh
-python3 "$DEVSKILLS/skill-drafting/scripts/link_skills.py" --skill chrome-extensions --apply
-```
-
-Without the script, these four commands do the same by hand:
-
-This makes Claude Code's personal skills folder, `~/.claude/skills`, and changes nothing if it already exists:
-
-```sh
-mkdir -p ~/.claude/skills
-```
-
-This links the skill into it as a symbolic link, so Claude Code loads the copy in `SKILLS`:
-
-```sh
-ln -s "$DEVSKILLS/chrome-extensions" ~/.claude/skills/chrome-extensions
-```
-
-This makes Codex's personal skills folder, `~/.agents/skills`, and changes nothing if it already exists:
-
-```sh
-mkdir -p ~/.agents/skills
-```
-
-This links the skill into it the same way, so Codex loads the same copy:
-
-```sh
-ln -s "$DEVSKILLS/chrome-extensions" ~/.agents/skills/chrome-extensions
-```
-
-</details>
-
-## Supported agents
-
-This is a standard [Agent Skills](https://agentskills.io/) folder. The shared copy above is linked into both folders in this table, so every agent listed can find it.
-
-| Agent | Loads the skill from | Name for `npx skills add --agent` |
-| --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills` | `claude-code` |
-| [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills` | `codex` |
-| [Google Antigravity](https://antigravity.google/docs/skills) app and CLI | `~/.agents/skills` | `antigravity-cli` |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.agents/skills` | `github-copilot` |
-| [Cursor](https://cursor.com/docs/skills) | `~/.agents/skills` | `cursor` |
-| [Pi](https://pi.dev/docs/latest/skills) | `~/.agents/skills` | `pi` |
-| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/skill/skill-filesystem/README.md) | `~/.agents/skills` | none of its own; installing for `codex` fills the folder it reads |
-
-The standalone Antigravity IDE is not in the table, because the shared copy does not reach it: it loads skills for your whole account from `~/.gemini/config/skills`. To install it there, add `--agent antigravity --global` to the quick install command.
-
-The skill is used with Claude Code and Codex. For the other agents, the folder comes from each agent's own documentation, and the skill has not been tried in them yet.
-
-## Use
-
-Ask your agent about extension development as usual; it loads the skill when a task matches. You can also call it by name with `/chrome-extensions` in Claude Code or `$chrome-extensions` in Codex.
-
-- "Why do global variables in my Manifest V3 service worker reset, and where should state live?"
-- "Does `activeTab` let my extension read the current tab's URL without a host permission warning?"
-- "My `onMessage` listener does async work and `sendResponse` never arrives. What am I missing?"
-- "What replaces blocking `webRequest` listeners when I migrate to Manifest V3?"
-
-## What's inside
-
-The skill holds 1,395 reference pages, two scripts and one template extension.
+## Skill Contents
 
 ### Extension reference
 
@@ -268,24 +41,306 @@ The skill holds 1,395 reference pages, two scripts and one template extension.
 | Tool | What it does |
 | --- | --- |
 | `node scripts/lookup.ts search "<query>"` | Searches, lists and retrieves the 1,357 pages under the folders above from the command line; `verify` checks the search index. Needs Node.js 22.18 or later. |
-| `scripts/create-live-research-observer.py` with `assets/model-live-observer/` | Generates a site-scoped observer extension and local bridge from a JSON policy; `--check` validates the policy without writing. The observer records bounded DOM evidence and configured GraphQL exchanges from one owner-approved tab, and never clicks, scrolls, navigates or submits. |
+| `scripts/create-live-research-observer.py` with `assets/model-live-observer/` | Generates a site-scoped observer extension and local bridge from a JSON policy; `--check` validates the policy. The observer is read-only and records bounded DOM evidence and configured GraphQL exchanges from one owner-approved tab. |
 
-The references center on Manifest V3. Check an API's execution context, permissions and Chrome version before using its example; ChromeOS and enterprise APIs have narrower availability.
+## Example Queries
 
-## When agents load this skill
+- "Why do global variables in my Manifest V3 service worker reset, and where should state live?"
+- "Does `activeTab` let my extension read the current tab's URL without a host permission warning?"
+- "My `onMessage` listener does async work and `sendResponse` never arrives. What am I missing?"
+- "What replaces blocking `webRequest` listeners when I migrate to Manifest V3?"
 
-Use when building, scaffolding or debugging Chrome, Chromium or Edge Manifest V3 extensions: service workers, content scripts, popups, options pages, side panels, omnibox, context menus, message passing, permissions and host_permissions, native messaging, unpacked loading, MV2-to-MV3 migration, manifest.json, chrome.* and browser.* APIs, or owner controlled live research observers that record bounded DOM and configured GraphQL development evidence from one approved webpage tab. Not for Firefox or Safari behavior, ordinary web page automation outside an extension, covert interception, or Chrome Web Store listing and review.
+The skill loads automatically when a request matches its scope. It can also be called by name: `/chrome-extensions` in Claude Code, `$chrome-extensions` in Codex.
 
-## The work behind the references
+## Installation
 
-Concepts, manifest keys and API families have separate references and focused catalogs. This organization keeps exact permission names, execution contexts and lifecycle conditions close to the examples that depend on them. The web platform areas come from the GoogleChrome Modern Web Guidance captured for the modern-web-development skill; each page links its original document and license.
+### Installation with npx
+
+**Requirements:** [Node.js](https://nodejs.org/en/download) 22.20 or later, and [Git](https://git-scm.com/downloads).
+
+```sh
+npx skills add LevyBytes/AI-SKILL-chrome-extensions
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) prompts for the agents and for project or account installation. It sends anonymous usage data to [skills.sh](https://www.skills.sh/). Set `DISABLE_TELEMETRY=1` to disable this.
+
+### Shared Installation
+
+One copy of the skill is stored in a central folder and linked into each agent's skills folder, so all agents and projects use the same copy.
+
+Links also enable and disable skills on demand, so context is optimized for each task. Agents load the name and description of every linked skill into context; linking the skills a task needs keeps that context focused.
+
+- **Enable:** link the skill into an agent's skills folder. In Claude Code and Codex, a link in a project's `.claude/skills` or `.agents/skills` folder enables it for that project.
+- **Disable:** remove the link. The skill stays in the central folder, ready to be linked again.
+
+The examples use `D:\SKILLS` on Windows and `~/SKILLS` on Linux, stored in the environment variable `$env:SKILLS` (`$SKILLS` on Linux). Any folder and variable name can be used.
+
+A scripted installation is available from my [skill-drafting](https://github.com/LevyBytes/AI-skill-drafting) skill, which holds agent skills to a higher standard than the [Agent Skills specification](https://agentskills.io/specification) and links one copy to all your agents to save storage space and share improvements. One command saves the variable, creates the folders, clones the skill and links it into `~/.claude/skills` and `~/.agents/skills`. A second command links it for Google Antigravity. `--skills-root` sets the folder and `--variable` sets the variable name.
+
+<details>
+<summary>Windows directions - expand for commands</summary>
+
+#### Scripted Installation
+
+**Requirements:** Python 3.12 or later, and Git.
+
+1. Download [`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py):
+
+   ```powershell
+   Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py" -OutFile install_skill.py
+   ```
+
+2. Preview the plan:
+
+   ```powershell
+   python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root "D:\SKILLS" --variable SKILLS
+   ```
+
+3. Install the skill:
+
+   ```powershell
+   python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root "D:\SKILLS" --variable SKILLS --apply
+   ```
+
+4. Link the skill for Google Antigravity:
+
+   ```powershell
+   python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root "D:\SKILLS" --variable SKILLS --into "$HOME\.gemini\config\skills" --apply
+   ```
+
+5. Open a new terminal to load `SKILLS`.
+
+#### Manual Installation
+
+**Requirements:** Git.
+
+1. Save `SKILLS` for the Windows account:
+
+   ```powershell
+   setx SKILLS "D:\SKILLS"
+   ```
+
+2. Set `SKILLS` in the current terminal:
+
+   ```powershell
+   $env:SKILLS = "D:\SKILLS"
+   ```
+
+3. Create the `SKILLS` folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path $env:SKILLS
+   ```
+
+4. Clone the skill:
+
+   ```powershell
+   git clone https://github.com/LevyBytes/AI-SKILL-chrome-extensions "$env:SKILLS\chrome-extensions"
+   ```
+
+5. Create the Claude Code skills folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
+   ```
+
+6. Link the skill for Claude Code:
+
+   ```powershell
+   New-Item -ItemType Junction -Path "$HOME\.claude\skills\chrome-extensions" -Target "$env:SKILLS\chrome-extensions"
+   ```
+
+7. Create the skills folder shared by the other agents:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
+   ```
+
+8. Link the skill for the other agents:
+
+   ```powershell
+   New-Item -ItemType Junction -Path "$HOME\.agents\skills\chrome-extensions" -Target "$env:SKILLS\chrome-extensions"
+   ```
+
+9. Create the Google Antigravity skills folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\skills"
+   ```
+
+10. Link the skill for Google Antigravity:
+
+    ```powershell
+    New-Item -ItemType Junction -Path "$HOME\.gemini\config\skills\chrome-extensions" -Target "$env:SKILLS\chrome-extensions"
+    ```
+
+#### Enabling and Disabling the Skill
+
+- Disable the skill in Claude Code:
+
+  ```powershell
+  (Get-Item "$HOME\.claude\skills\chrome-extensions").Delete()
+  ```
+
+- Disable the skill in the other agents:
+
+  ```powershell
+  (Get-Item "$HOME\.agents\skills\chrome-extensions").Delete()
+  ```
+
+- Disable the skill in Google Antigravity:
+
+  ```powershell
+  (Get-Item "$HOME\.gemini\config\skills\chrome-extensions").Delete()
+  ```
+
+- Enable the skill again with the link commands in steps 6, 8 and 10 of Manual Installation.
+
+</details>
+
+<details>
+<summary>Linux directions - expand for commands</summary>
+
+#### Scripted Installation
+
+**Requirements:** Python 3.12 or later, and Git.
+
+1. Download [`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py):
+
+   ```sh
+   curl -fsSLO https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py
+   ```
+
+2. Preview the plan:
+
+   ```sh
+   python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root ~/SKILLS --variable SKILLS
+   ```
+
+3. Install the skill:
+
+   ```sh
+   python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root ~/SKILLS --variable SKILLS --apply
+   ```
+
+4. Link the skill for Google Antigravity:
+
+   ```sh
+   python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-chrome-extensions --skills-root ~/SKILLS --variable SKILLS --into ~/.gemini/config/skills --apply
+   ```
+
+5. Open a new terminal to load `SKILLS`.
+
+#### Manual Installation
+
+**Requirements:** Git.
+
+1. Save `SKILLS` in `~/.bashrc`:
+
+   ```sh
+   echo 'export SKILLS="$HOME/SKILLS"' >> ~/.bashrc
+   ```
+
+2. Set `SKILLS` in the current terminal:
+
+   ```sh
+   export SKILLS="$HOME/SKILLS"
+   ```
+
+3. Create the `SKILLS` folder:
+
+   ```sh
+   mkdir -p "$SKILLS"
+   ```
+
+4. Clone the skill:
+
+   ```sh
+   git clone https://github.com/LevyBytes/AI-SKILL-chrome-extensions "$SKILLS/chrome-extensions"
+   ```
+
+5. Create the Claude Code skills folder:
+
+   ```sh
+   mkdir -p ~/.claude/skills
+   ```
+
+6. Link the skill for Claude Code:
+
+   ```sh
+   ln -s "$SKILLS/chrome-extensions" ~/.claude/skills/chrome-extensions
+   ```
+
+7. Create the skills folder shared by the other agents:
+
+   ```sh
+   mkdir -p ~/.agents/skills
+   ```
+
+8. Link the skill for the other agents:
+
+   ```sh
+   ln -s "$SKILLS/chrome-extensions" ~/.agents/skills/chrome-extensions
+   ```
+
+9. Create the Google Antigravity skills folder:
+
+   ```sh
+   mkdir -p ~/.gemini/config/skills
+   ```
+
+10. Link the skill for Google Antigravity:
+
+    ```sh
+    ln -s "$SKILLS/chrome-extensions" ~/.gemini/config/skills/chrome-extensions
+    ```
+
+#### Enabling and Disabling the Skill
+
+- Disable the skill in Claude Code:
+
+  ```sh
+  rm ~/.claude/skills/chrome-extensions
+  ```
+
+- Disable the skill in the other agents:
+
+  ```sh
+  rm ~/.agents/skills/chrome-extensions
+  ```
+
+- Disable the skill in Google Antigravity:
+
+  ```sh
+  rm ~/.gemini/config/skills/chrome-extensions
+  ```
+
+- Enable the skill again with the link commands in steps 6, 8 and 10 of Manual Installation.
+
+</details>
+
+## Supported Agents
+
+| Agent | Skills folder |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills` |
+| [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills` |
+| [Google Antigravity](https://antigravity.google/docs/skills) | `~/.gemini/config/skills` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.agents/skills` |
+| [Cursor](https://cursor.com/docs/skills) | `~/.agents/skills` |
+| [Pi](https://pi.dev/docs/latest/skills) | `~/.agents/skills` |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/skill/skill-filesystem/README.md) | `~/.agents/skills` |
+
+## Skill Conformance
+
+This skill meets the [Agent Skills specification](https://agentskills.io/specification), the open standard originally developed by Anthropic, and exceeds its format requirements.
 
 ## Contributing
 
-Pull requests are accepted from approved contributors only. To propose a fix or a feature, first open an issue that describes the change your pull request would make, such as an API page that is wrong or out of date and the Chrome documentation it should match. The maintainer reviews the issue and your GitHub account, then approves or declines. New maintainers are approved the same way. See [CONTRIBUTING](.github/CONTRIBUTING.md).
+Pull requests are accepted from approved contributors. Open an issue that describes the proposed change; the maintainer reviews the issue and the GitHub account before approval. See [CONTRIBUTING](.github/CONTRIBUTING.md). This is to deal with the unsolicited advertisements and bot spam that now permeate the GitHub community.
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://developer.chrome.com/docs/extensions) when dealing with defects or issues that may come up from interpreting this skill's references.
+The extension pages are interpreted from the [official documentation](https://developer.chrome.com/docs/extensions). The web platform pages come from the [GoogleChrome Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance-src), and each links its original document and license. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Licensed under **Apache-2.0**; see [LICENSE](LICENSE). This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.
